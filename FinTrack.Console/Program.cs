@@ -12,12 +12,12 @@ while (isRunning)
 
     string input = Console.ReadLine();
 
-    // int choice = 0; 
+    int choice = 0; 
 
 
     try
     {
-        int choice = int.Parse(input);
+        choice = int.Parse(input);
         
     }
     catch(FormatException)
@@ -31,7 +31,14 @@ while (isRunning)
     switch (choice)
     {
         case 1:
-            Console.WriteLine("Add expense selected");
+            Console.WriteLine("Enter the amount: ");
+            string amount = Console.ReadLine(); // pehle i did this then saw your note, to i changed to string, {int amount = int.Parse(Console.ReadLine());}
+
+
+            Console.WriteLine("Enter the category: ");
+            string category = Console.ReadLine();
+
+            Console.WriteLine($"Amount: {amount} and the Category is {category}");
             break;
 
         case 2:

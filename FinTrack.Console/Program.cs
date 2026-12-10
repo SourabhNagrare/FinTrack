@@ -2,6 +2,8 @@
 
 bool isRunning = true;
 
+List<string> expenses = new List<string>();
+
 while (isRunning)
 {
     Console.WriteLine("\n--- FinTrack Menu ---");
@@ -38,11 +40,25 @@ while (isRunning)
             Console.WriteLine("Enter the category: ");
             string category = Console.ReadLine();
 
-            Console.WriteLine($"Amount: {amount} and the Category is {category}");
+            //using String interpolation to add the data in list
+            expenses.Add($"{category}: {amount}");
+
+            Console.WriteLine("Expense added successfully!");
             break;
 
         case 2:
-            Console.WriteLine("View expenses selected");
+            if(expenses.Count == 0)
+                Console.WriteLine("No expensess yet!");
+
+            else
+            {
+                Console.WriteLine("\n--- Your Expenses ---");
+                foreach(string exp in expenses)
+                {
+                    Console.WriteLine(exp);
+                }
+            }
+
             break;
 
         case 3:
@@ -52,7 +68,7 @@ while (isRunning)
 
 
         default:
-            Console.WriteLine("Invalid choice! 1,2 ya 3 me se hi choose kar");
+            Console.WriteLine("Invalid choice! Please enter either 1,2 or 3");
             break;
     }
 }

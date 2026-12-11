@@ -2,7 +2,7 @@
 
 bool isRunning = true;
 
-List<string> expenses = new List<string>();
+Dictionary<string, int> expenses = new Dictionary<string, int>();
 
 while (isRunning)
 {
@@ -26,7 +26,6 @@ while (isRunning)
     {
         Console.WriteLine("Enter the input properly!!");
         continue;
-        //aur catch block me message print karna. ye karne bola tu lekin samjha nhi matlab ky karna hai mujhe
     }
 
 
@@ -34,14 +33,13 @@ while (isRunning)
     {
         case 1:
             Console.WriteLine("Enter the amount: ");
-            string amount = Console.ReadLine(); // pehle i did this then saw your note, to i changed to string, {int amount = int.Parse(Console.ReadLine());}
-
+            int amount = int.Parse(Console.ReadLine()); 
 
             Console.WriteLine("Enter the category: ");
             string category = Console.ReadLine();
 
             //using String interpolation to add the data in list
-            expenses.Add($"{category}: {amount}");
+            expenses[category] =  amount;
 
             Console.WriteLine("Expense added successfully!");
             break;
@@ -53,10 +51,12 @@ while (isRunning)
             else
             {
                 Console.WriteLine("\n--- Your Expenses ---");
-                foreach(string exp in expenses)
+                foreach(var item in expenses)
                 {
-                    Console.WriteLine(exp);
+                    Console.WriteLine($"{item.Key}: {item.Value}");
                 }
+                int total = expenses.Values.Sum();
+                Console.WriteLine($"Total Expenses: {total}");
             }
 
             break;

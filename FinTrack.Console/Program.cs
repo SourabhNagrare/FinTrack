@@ -34,11 +34,29 @@ while (isRunning)
     switch (choice)
     {
         case 1:
-            Console.WriteLine("Enter the amount: ");
-            int amount = int.Parse(Console.ReadLine()); 
+            int amount;
+            while (true)
+            {
+                Console.WriteLine("Enter the amount: ");
+                if(int.TryParse(Console.ReadLine(), out amount) && amount > 0)
+                {
+                    break;
+                }
+                Console.WriteLine("Invalid amount! Enter a positive whole number");
+            }
 
-            Console.WriteLine("Enter the category: ");
-            string category = Console.ReadLine();
+            string category;
+            while (true)
+            {
+                Console.WriteLine("Enter the category name: ");
+                category = Console.ReadLine().Trim();
+
+                if (!string.IsNullOrWhiteSpace(category))
+                {
+                    break;
+                }
+                Console.WriteLine("Category cannot be empty!");
+            }
 
             //Category Agar nhi hai to bana do, agar hai to add kardo 
             if(expenses.ContainsKey(category))

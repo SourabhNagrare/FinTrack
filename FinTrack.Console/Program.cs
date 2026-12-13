@@ -1,10 +1,11 @@
 ﻿using System.Linq;
+using System;
 
 Console.WriteLine("Welcome to FinTrack! -version 0.1");
 
 bool isRunning = true;
 
-Dictionary<string, int> expenses = new Dictionary<string, int>();
+List<Transaction> expenses = new List<Transaction>();
 
 while (isRunning)
 {
@@ -59,11 +60,8 @@ while (isRunning)
             }
 
             //Category Agar nhi hai to bana do, agar hai to add kardo 
-            if(expenses.ContainsKey(category))
-                expenses[category] += amount;
-
-            else
-                expenses[category] =  amount;
+            Transaction newTransaction = new Transaction(amount, category);
+            expenses.Add(newTransaction);
 
             Console.WriteLine("Expense added successfully!");
             break;
@@ -82,13 +80,13 @@ while (isRunning)
                 foreach(var item in expenses)
                 {
                     //using PadRight to maintain spacing.
-                    Console.WriteLine($"{item.Key.PadRight(15)} {item.Value}");
+                    Console.WriteLine($"{item.Amount.ToString().PadRight(15)} | {item.Category.PadRight(10)} | {item.Date.ToShortDateString()}");
                 }
 
 
                 Console.WriteLine("-----------------------------");
                 
-                int total = expenses.Values.Sum();
+                int total = expenses.Sum(x => x.Amount);
                 Console.WriteLine($"Total Expenses: {total}");
 
                 Console.WriteLine("-----------------------------");

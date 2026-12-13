@@ -1,4 +1,6 @@
-﻿Console.WriteLine("Welcome to FinTrack! -version 0.1");
+﻿using System.Linq;
+
+Console.WriteLine("Welcome to FinTrack! -version 0.1");
 
 bool isRunning = true;
 
@@ -38,8 +40,12 @@ while (isRunning)
             Console.WriteLine("Enter the category: ");
             string category = Console.ReadLine();
 
-            //using String interpolation to add the data in list
-            expenses[category] =  amount;
+            //Category Agar nhi hai to bana do, agar hai to add kardo 
+            if(expenses.ContainsKey(category))
+                expenses[category] += amount;
+
+            else
+                expenses[category] =  amount;
 
             Console.WriteLine("Expense added successfully!");
             break;
@@ -50,13 +56,25 @@ while (isRunning)
 
             else
             {
-                Console.WriteLine("\n--- Your Expenses ---");
+                Console.WriteLine("\n-----------------------------");
+                Console.WriteLine("Category\tAmount");
+                Console.WriteLine("-----------------------------");
+
+
                 foreach(var item in expenses)
                 {
-                    Console.WriteLine($"{item.Key}: {item.Value}");
+                    //using PadRight to maintain spacing.
+                    Console.WriteLine($"{item.Key.PadRight(15)} {item.Value}");
                 }
+
+
+                Console.WriteLine("-----------------------------");
+                
                 int total = expenses.Values.Sum();
                 Console.WriteLine($"Total Expenses: {total}");
+
+                Console.WriteLine("-----------------------------");
+
             }
 
             break;

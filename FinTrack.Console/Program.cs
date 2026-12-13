@@ -1,11 +1,15 @@
-﻿using System.Linq;
-using System;
+﻿using System;
+using System.Linq;
+using System.Text.Json;
+using System.IO;
 
 Console.WriteLine("Welcome to FinTrack! -version 0.1");
 
 bool isRunning = true;
 
 List<Transaction> expenses = new List<Transaction>();
+
+LoadData(expenses);
 
 while (isRunning)
 {
@@ -97,6 +101,7 @@ while (isRunning)
 
         case 3:
             Console.WriteLine("Exiting Fintrack. Goodbye!");
+            SaveData(expenses);
             isRunning = false;
             break;
 
@@ -104,5 +109,29 @@ while (isRunning)
         default:
             Console.WriteLine("Invalid choice! Please enter either 1,2 or 3");
             break;
+    }
+}
+
+static void SaveData(List<Transaction> expenses)
+{
+    string jsonString = JsonSerializer.Serialize(expenses);
+
+    File.WriteAllText("data.json", jsonString);
+    Console.WriteLine("Data saved successfully!");
+}
+
+static void LoadData(List<Transaction> expenses)
+{
+    if (File.Exists("data.json"))
+    {
+        string jsonString = File.ReadAllText("data.json");
+
+        List<Transaction> loadedExpenses = JsonSerializer.Deserialize<List<Transaction>>(jsonString);
+
+        if(loadedExpenses != null)
+        {
+            expenses.AddRange(loadedExpenses);
+            Console.WriteLine("Previous data loaded successfully!");
+        }
     }
 }

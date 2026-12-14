@@ -65,9 +65,17 @@ while (isRunning)
 
             //Category Agar nhi hai to bana do, agar hai to add kardo 
             Transaction newTransaction = new Transaction(amount, category);
-            expenses.Add(newTransaction);
 
-            Console.WriteLine("Expense added successfully!");
+            if (newTransaction.IsValid()) //Yahan ky use karu??
+            {
+                expenses.Add(newTransaction);
+                Console.WriteLine("Expense added successfully!");
+            }
+
+            else
+            {
+                Console.WriteLine("Error: Data is invalid!");
+            }
             break;
 
         case 2:

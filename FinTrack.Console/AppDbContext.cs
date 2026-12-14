@@ -6,6 +6,6 @@ public class AppDbContext : DbContext
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
-        optionsBuilder.UseSqlServer("Server=localhost,1433;Database=FinTrackDB;User Id=sa;Password=FinTrack@123;TrustServerCertificate=True;");
+        optionsBuilder.UseSqlServer("Server=localhost,1433;Database=FinTrackDB;User Id=sa;Password=Fintrack@123;TrustServerCertificate=True;");
     }
 }

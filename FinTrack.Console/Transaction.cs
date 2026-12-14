@@ -2,14 +2,22 @@ using System.Runtime;
 
 public class Transaction
 {
-    public int Id, Amount;
-    public string Category;
-    public DateTime Date = DateTime.Now; 
+    public int Id {get; set; }
+    public int Amount {get; set; }
+    public string Category {get; set; }
+    public DateTime Date {get; set; } 
 
     public Transaction(int amount, string category)
     {
         Amount = amount;
         Category = category;
+        Date = DateTime.Now;
+    }
+    
+    //Parameterized constructor is important is for EF core
+    public Transaction()
+    {
+        
     }
 
     public bool IsValid()

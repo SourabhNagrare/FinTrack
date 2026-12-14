@@ -1,4 +1,4 @@
-class Transaction
+public class Transaction
 {
     public int Id, Amount;
     public string Category;

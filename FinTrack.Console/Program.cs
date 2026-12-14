@@ -77,7 +77,7 @@ while (isRunning)
             else
             {
                 Console.WriteLine("\n-----------------------------");
-                Console.WriteLine("Category\tAmount");
+                Console.WriteLine("Amount\t\t | Category\t | Date");
                 Console.WriteLine("-----------------------------");
 
 
@@ -90,7 +90,7 @@ while (isRunning)
 
                 Console.WriteLine("-----------------------------");
                 
-                int total = expenses.Sum(x => x.Amount);
+                int total = expenses.Sum(exp => exp.Amount);
                 Console.WriteLine($"Total Expenses: {total}");
 
                 Console.WriteLine("-----------------------------");

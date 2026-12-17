@@ -1,15 +1,12 @@
 ﻿using System;
 using System.Linq;
-using System.Text.Json;
-using System.IO;
+using Microsoft.EntityFrameworkCore;
 
 Console.WriteLine("Welcome to FinTrack! -version 0.1");
 
 bool isRunning = true;
 
-List<Transaction> expenses = new List<Transaction>();
-
-LoadData(expenses);
+using var db = new AppDbContext();
 
 while (isRunning)
 {
@@ -21,20 +18,17 @@ while (isRunning)
 
     string input = Console.ReadLine();
 
-    int choice = 0; 
-
+    int choice = 0;
 
     try
     {
         choice = int.Parse(input);
-        
     }
-    catch(FormatException)
+    catch (FormatException)
     {
         Console.WriteLine("Enter the input properly!!");
         continue;
     }
-
 
     switch (choice)
     {
@@ -43,35 +37,46 @@ while (isRunning)
             while (true)
             {
                 Console.WriteLine("Enter the amount: ");
-                if(int.TryParse(Console.ReadLine(), out amount) && amount > 0)
+                if (int.TryParse(Console.ReadLine(), out amount) && amount > 0)
                 {
                     break;
                 }
                 Console.WriteLine("Invalid amount! Enter a positive whole number");
             }
 
-            string category;
+            string categoryName;
             while (true)
             {
                 Console.WriteLine("Enter the category name: ");
-                category = Console.ReadLine().Trim();
+                categoryName = Console.ReadLine().Trim();
 
-                if (!string.IsNullOrWhiteSpace(category))
+                if (!string.IsNullOrWhiteSpace(categoryName))
                 {
                     break;
                 }
                 Console.WriteLine("Category cannot be empty!");
             }
 
-            //Category Agar nhi hai to bana do, agar hai to add kardo 
-            Transaction newTransaction = new Transaction(amount, category);
+            // Category pehle se DB me hai ya nahi check karo
+            var existingCategory = db.Categories.FirstOrDefault(c => c.Name == categoryName);
 
-            if (newTransaction.IsValid()) //Yahan ky use karu??
+            if (existingCategory == null)
             {
-                expenses.Add(newTransaction);
-                Console.WriteLine("Expense added successfully!");
+                // Nayi category banao aur save karo
+                existingCategory = new Category(categoryName);
+                db.Categories.Add(existingCategory);
+                db.SaveChanges();
             }
 
+            // Ab naya transaction banao aur save karo
+            Transaction newTransaction = new Transaction(amount, existingCategory);
+
+            if (newTransaction.IsValid())
+            {
+                db.Transactions.Add(newTransaction);
+                db.SaveChanges();
+                Console.WriteLine("Expense added successfully!");
+            }
             else
             {
                 Console.WriteLine("Error: Data is invalid!");
@@ -79,8 +84,10 @@ while (isRunning)
             break;
 
         case 2:
-            if(expenses.Count == 0)
-                Console.WriteLine("No expensess yet!");
+            var expenses = db.Transactions.Include(t => t.Category).ToList();
+
+            if (expenses.Count == 0)
+                Console.WriteLine("No expenses yet!");
 
             else
             {
@@ -88,58 +95,28 @@ while (isRunning)
                 Console.WriteLine("Amount\t\t | Category\t | Date");
                 Console.WriteLine("-----------------------------");
 
-
-                foreach(var item in expenses)
+                foreach (var item in expenses)
                 {
-                    //using PadRight to maintain spacing.
-                    Console.WriteLine($"{item.Amount.ToString().PadRight(15)} | {item.Category.PadRight(10)} | {item.Date.ToShortDateString()}");
+                    Console.WriteLine($"{item.Amount.ToString().PadRight(15)} | {item.Category.Name.PadRight(10)} | {item.Date.ToShortDateString()}");
                 }
 
-
                 Console.WriteLine("-----------------------------");
-                
+
                 int total = expenses.Sum(exp => exp.Amount);
                 Console.WriteLine($"Total Expenses: {total}");
 
                 Console.WriteLine("-----------------------------");
-
             }
 
             break;
 
         case 3:
             Console.WriteLine("Exiting Fintrack. Goodbye!");
-            SaveData(expenses);
             isRunning = false;
             break;
-
 
         default:
             Console.WriteLine("Invalid choice! Please enter either 1,2 or 3");
             break;
-    }
-}
-
-static void SaveData(List<Transaction> expenses)
-{
-    string jsonString = JsonSerializer.Serialize(expenses);
-
-    File.WriteAllText("data.json", jsonString);
-    Console.WriteLine("Data saved successfully!");
-}
-
-static void LoadData(List<Transaction> expenses)
-{
-    if (File.Exists("data.json"))
-    {
-        string jsonString = File.ReadAllText("data.json");
-
-        List<Transaction> loadedExpenses = JsonSerializer.Deserialize<List<Transaction>>(jsonString);
-
-        if(loadedExpenses != null)
-        {
-            expenses.AddRange(loadedExpenses);
-            Console.WriteLine("Previous data loaded successfully!");
-        }
     }
 }
